@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-page="robot" lang="en">
 
 <head>
     <meta charset="utf-8">
@@ -234,7 +234,26 @@
                 gap: 8px
             }
         }
-    </style>
+body { background:#ededec; color:#232a2d; }
+nav,.hero-inner,main,footer { width:min(1120px,calc(100% - clamp(40px,26vw,280px))); max-width:none; }
+nav { padding:20px 0; border-bottom:1px solid #d8dddb; font-size:13px; }
+.hero { background:transparent; color:#232a2d; }
+.hero-inner { padding:100px 0 110px; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(32px,5vw,72px); }
+h1 { font:400 clamp(40px,5.2vw,70px)/1.04 Georgia,serif; letter-spacing:-.045em; margin:16px 0 20px; }
+h1 span { color:#17636a; }
+.eyebrow { color:#b95127; letter-spacing:.12em; }
+.hero p { color:#59666a; font-size:16px; line-height:1.6; max-width:26rem; }
+.diagram { background:#f7f8f6; border:1px solid #d8dedb; border-radius:10px; color:#232a2d; padding:20px; }
+.diagram .label { color:#b95127; }
+.diagram .block { border-color:#d8dedb; background:#fff; }
+.diagram small { color:#59666a; }
+.diagram a.block:hover,.diagram a.block:focus-visible { background:#e2efed; border-color:#17636a; }
+.diagram a.block:after,.connector { color:#b95127; }
+main { padding:64px 0 80px; border-top:1px solid #d5dcd9; }
+@media (max-width:700px) { nav,.hero-inner,main,footer { width:calc(100% - 40px); } .hero-inner { grid-template-columns:1fr; gap:28px; padding:64px 0 72px; } h1 { font-size:clamp(38px,11vw,58px); } main { padding:48px 0 64px; } }
+    
+</style>
+<link rel="stylesheet" href="styles/portfolio.css">
 </head>
 
 <body>
@@ -243,11 +262,11 @@
         <div class="hero-inner">
             <div>
                 <div class="eyebrow">Project / In progress</div>
-                <h1>Robotics<br>Manipulator<span>.</span></h1>
+                <h1>Robotics<br>Manipulator</h1>
                 <p>Building a robotic manipulator, from joint control to mechanical design.</p>
             </div>
             <div class="diagram" aria-label="Project components">
-                <div class="label">Project progress</div><div class="block"><strong>Requirements &amp; preliminary design</strong><small>Define whole-arm requirements and estimate frame, joint and drive needs.</small></div><div class="connector">↓</div><a class="block" href="https://github.com/2chasik/stm32_pmsm"
+                <div class="label">Project progress</div><a class="block" href="./manipulator-requirements.html"><strong>Requirements &amp; preliminary design</strong><small>Define whole-arm requirements and estimate frame, joint and drive needs.</small></a><div class="connector">↓</div><a class="block" href="https://github.com/2chasik/stm32_pmsm"
                     target="_blank" rel="noopener noreferrer"><strong>STM32G4 PMSM control</strong><small>First goal:
                         build the joint controller PCB. Schematic developed; PCB layout underway.</small></a>
                 <div class="connector">↓</div><a class="block" href="https://github.com/2chasik/cycloid_Reducer"
@@ -264,37 +283,6 @@
             </div>
         </div>
     </header>
-    <main>
-        <section class="overview">
-            <h2>Overview</h2>
-            <p>A work-in-progress project to build a robotic manipulator. Current work includes an STM32G4 PMSM joint
-                controller and a cycloidal reducer model.</p>
-        </section>
-        <section>
-            <h2>Project work</h2><div class="row"><div class="number">00</div><div><h3>Requirements &amp; preliminary design</h3><p>Starting from the whole arm: a six-axis manipulator with an approximate 60 cm arm-length reference and planned BLDC 5010 motors. Use a preliminary target of lifting 1 kg at 60 cm and define motion targets, then estimate joint loads, drive requirements and frame needs before detailed board design.</p></div></div>
-            <div class="row">
-                <div class="number">01</div>
-                <div>
-                    <h3>Joint controller</h3>
-                    <p>Development of an STM32G4-based PMSM joint controller, including PCB design.</p>
-                </div><a class="repo" href="https://github.com/2chasik/stm32_pmsm" target="_blank"
-                    rel="noopener noreferrer">View GitHub ↗</a>
-            </div>
-            <div class="row">
-                <div class="number">02</div>
-                <div>
-                    <h3>Cycloidal reducer</h3>
-                    <p>First-version cycloidal reducer model developed in Fusion 360.</p>
-                </div><a class="repo" href="https://github.com/2chasik/cycloid_Reducer" target="_blank"
-                    rel="noopener noreferrer">View GitHub ↗</a>
-            </div>
-        </section>
-        <section>
-            <h2>Tools &amp; focus</h2>
-            <p class="skills">STM32G4 / PMSM control / PCB design / 3D modeling / Fusion 360</p>
-        </section>
-    </main>
-    <footer>Robotics Manipulator · In progress</footer>
-</body>
-
-</html>
+    <main><section><h2>Related projects</h2><p><a class="repo" href="./cycloidal-reducer.html">Cycloidal Reducer →</a></p><p><a class="repo" href="./stm32g4-pmsm.html">STM32G4 PMSM Control →</a></p></section></main>
+<footer>Robotics Manipulator · In progress</footer>
+</body></html>

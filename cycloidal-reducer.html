@@ -1,0 +1,382 @@
+<!doctype html>
+<html data-page="reducer" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycloidal Reducer | Hyunjun Park</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f6f6f3;
+            color: #202329;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6
+        }
+
+        a {
+            color: inherit
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px 28px;
+            font-size: 14px
+        }
+
+        nav a {
+            text-decoration: none
+        }
+
+        nav a:hover {
+            text-decoration: underline
+        }
+
+        .hero {
+            background: #1d2026;
+            color: #f6f6f3
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: auto;
+            padding: 90px 28px 100px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 60px;
+            align-items: center
+        }
+
+        .eyebrow {
+            color: #e9793e;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            letter-spacing: -.045em;
+            line-height: 1.03;
+            margin: 18px 0 24px
+        }
+
+        h1 span {
+            color: #e9793e
+        }
+
+        .hero p {
+            max-width: 470px;
+            color: #c6cbd0;
+            font-size: 18px
+        }
+
+        .diagram {
+            border: 1px solid #4b5058;
+            border-radius: 12px;
+            padding: 22px;
+            background: #282c33;
+            line-height: 1.4
+        }
+
+        .diagram .label {
+            color: #adb6bf;
+            font-size: 12px;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .diagram a.block {
+            display: block;
+            position: relative;
+            padding-right: 36px;
+            text-decoration: none;
+            transition: background .15s, border-color .15s, transform .15s
+        }
+
+        .diagram a.block:hover,
+        .diagram a.block:focus-visible {
+            background: #343840;
+            border-color: #e9793e;
+            text-decoration: none;
+            transform: translateY(-2px)
+        }
+
+        .diagram a.block::after {
+            content: "↗";
+            position: absolute;
+            right: 14px;
+            top: 10px;
+            color: #e9793e
+        }
+
+        .diagram .block {
+            border: 1px solid #606770;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-top: 8px
+        }
+
+        .diagram strong {
+            display: block;
+            font-size: 17px
+        }
+
+        .diagram small {
+            color: #b9c1c8
+        }
+
+        .connector {
+            color: #e9793e;
+            padding: 2px 14px 0;
+            font-size: 16px
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 70px 28px 90px
+        }
+
+        section {
+            margin-bottom: 70px
+        }
+
+        h2 {
+            font-size: 30px;
+            letter-spacing: -.03em;
+            margin: 0 0 24px
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            border-bottom: 1px solid #d8dadd;
+            padding-bottom: 55px
+        }
+
+        .overview p {
+            font-size: 18px;
+            max-width: 650px;
+            margin: 0;
+            color: #4c535a
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 90px 1fr auto;
+            gap: 24px;
+            border-top: 1px solid #d8dadd;
+            padding: 26px 0
+        }
+
+        .number {
+            color: #d76329;
+            font-weight: bold
+        }
+
+        .row h3 {
+            margin: 0 0 6px
+        }
+
+        .row p {
+            margin: 0;
+            color: #586068
+        }
+
+        .repo {
+            white-space: nowrap;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px solid #e9793e
+        }
+
+        .repo:hover {
+            color: #c55320
+        }
+
+        .skills,
+        footer {
+            color: #586068;
+            font-size: 14px
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px 28px;
+            border-top: 1px solid #d8dadd
+        }
+
+        @media(max-width:700px) {
+
+            .hero-inner,
+            .overview {
+                grid-template-columns: 1fr;
+                gap: 30px
+            }
+
+            .hero-inner {
+                padding: 60px 28px
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 8px
+            }
+        }
+body { background:#ededec; color:#232a2d; }
+nav,.hero-inner,main,footer { width:min(1120px,calc(100% - clamp(40px,26vw,280px))); max-width:none; }
+nav { padding:20px 0; border-bottom:1px solid #d8dddb; font-size:13px; }
+.hero { background:transparent; color:#232a2d; }
+.hero-inner { padding:100px 0 110px; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(32px,5vw,72px); }
+h1 { font:600 clamp(40px,5.2vw,70px)/1.04 Arial,sans-serif; letter-spacing:-.045em; margin:16px 0 20px; }
+h1 span { color:#17636a; }
+.eyebrow { color:#b95127; letter-spacing:.12em; }
+.hero p { color:#59666a; font-size:16px; line-height:1.6; max-width:26rem; }
+.diagram { background:#f7f8f6; border:1px solid #d8dedb; border-radius:10px; color:#232a2d; padding:20px; }
+.diagram .label { color:#b95127; }
+.diagram .block { border-color:#d8dedb; background:#fff; }
+.diagram small { color:#59666a; }
+.diagram a.block:hover,.diagram a.block:focus-visible { background:#e2efed; border-color:#17636a; }
+.diagram a.block:after,.connector { color:#b95127; }
+main { padding:64px 0 80px; border-top:1px solid #d5dcd9; }
+@media (max-width:700px) { nav,.hero-inner,main,footer { width:calc(100% - 40px); } .hero-inner { grid-template-columns:1fr; gap:28px; padding:64px 0 72px; } h1 { font-size:clamp(38px,11vw,58px); } main { padding:48px 0 64px; } }
+    
+</style>
+<link rel="stylesheet" href="styles/portfolio.css">
+</head>
+
+<body><nav><a href="./index.html#projects">← Back to portfolio</a><span>Hyunjun Park</span></nav>
+<header class="hero"><div class="hero-inner"><div><div class="eyebrow">Project / 3D modeling</div><h1>Cycloidal<br><span>Reducer</span></h1><a class="repo" href="https://github.com/2chasik/cycloid_Reducer" target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div><div class="diagram"><div class="label">Project overview</div><div class="block"><strong>3D model</strong><small>Interactive assembly</small></div></div></div></header>
+<main><section class="calculator"><h2>Cycloidal Profile Calculator</h2><p>Adjust the parameters to preview the disc profile and export its coordinates.</p>
+<div class="calc-grid"><div class="calc-inputs">
+<label for="calc-r">R · Rotor radius (mm)<input id="calc-r" type="number" min="0.001" step="any" value="27"></label>
+<label for="calc-e">E · Eccentricity (mm)<input id="calc-e" type="number" min="0.001" step="any" value="1"></label>
+<label for="calc-rr">R<sub>r</sub> · Roller radius (mm)<input id="calc-rr" type="number" min="0.001" step="any" value="2.5"></label>
+<label for="calc-n">N · Number of rollers<input id="calc-n" type="number" min="2" step="1" value="20"></label>
+<div class="calc-k">Eccentricity coefficient K <output id="calc-k">—</output></div><p id="calc-message" role="status"></p><button id="calc-csv" type="button">Convert to CSV</button>
+</div>
+<div class="calc-plot"><svg id="calc-graph" viewBox="-75 -75 150 150" role="img" aria-label="Cycloidal disc XY profile"><line id="axis-x"></line><line id="axis-y"></line><path id="calc-path"></path></svg><small>XY profile · mm</small></div></div>
+<div class="calc-formula"><p>θ in radians; φ = arctan <span class="frac"><span>sin((1 − N)θ)</span><span>R/(EN) − cos((1 − N)θ)</span></span></p>
+<p>x = R cos θ − R<sub>r</sub> cos(θ + φ) − E cos(Nθ), &nbsp; y = −R sin θ + R<sub>r</sub> sin(θ + φ) + E sin(Nθ)</p></div></section>
+<style>
+.calculator{margin-bottom:48px}.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:center}
+.calc-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.calc-inputs label{font-size:13px;color:#596763}
+.calc-inputs input{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd6d2;border-radius:7px;font:inherit;color:#20342d}
+.calc-inputs .calc-k,.calc-inputs p,.calc-inputs button,.calc-inputs small{grid-column:1/-1}.calc-k{background:#f0f6f3;padding:12px;border-radius:7px}.calc-k output{float:right;font-weight:bold}
+#calc-message{margin:0;color:#a04332;font-size:13px}#calc-csv{border:0;border-radius:7px;background:#1e604c;color:white;padding:12px;cursor:pointer}#calc-csv:disabled{opacity:.5;cursor:not-allowed}
+.calc-inputs small,.calc-plot small{color:#6d7a76}.calc-plot{text-align:center;background:#f7f8f6;border-radius:10px;padding:12px}#calc-graph{display:block;width:100%;height:300px}
+#calc-graph line{stroke:#ccd5d1;stroke-width:1;vector-effect:non-scaling-stroke}#calc-path{fill:none;stroke:#1e604c;stroke-width:2;vector-effect:non-scaling-stroke}
+.calc-formula{font:13px Georgia,serif;margin-top:32px;overflow-x:auto}.calc-formula p{color:#78837f;white-space:nowrap}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center}.frac span:first-child{border-bottom:1px solid;padding:0 4px}
+</style>
+<script>
+(() => {
+const ids=['calc-r','calc-e','calc-rr','calc-n'];
+const inputs=ids.map(id=>document.getElementById(id));
+const k=document.getElementById('calc-k'), msg=document.getElementById('calc-message'), button=document.getElementById('calc-csv');
+const graph=document.getElementById('calc-graph'), path=document.getElementById('calc-path');
+let points=[];
+function update() {
+const [R,E,Q,N]=inputs.map(x=>x.valueAsNumber);
+points=[]; button.disabled=true; path.setAttribute('d',''); k.textContent='—'; msg.textContent='';
+if(![R,E,Q].every(v=>Number.isFinite(v)&&v>0)||!Number.isInteger(N)||N<2) {
+msg.textContent='Enter positive values and an integer N of at least 2.'; return;
+}
+k.textContent=(E*N/R).toFixed(8);
+const c=Math.cos, s=Math.sin;
+for(let i=0;i<=720;i++) {
+const t=i*Math.PI/360, a=Math.atan(s((1-N)*t)/(R/(E*N)-c((1-N)*t)));
+const x=R*c(t)-Q*c(t+a)-E*c(N*t);
+const y=-R*s(t)+Q*s(t+a)+E*s(N*t);
+if(!Number.isFinite(x)||!Number.isFinite(y)) {
+points=[]; msg.textContent='The formula is undefined for these inputs.'; return;
+}
+points.push([x,y]);
+}
+const b=Math.max(...points.flat().map(Math.abs))*1.12||1;
+graph.setAttribute('viewBox',[-b,-b,2*b,2*b].join(' '));
+['x','y'].forEach(v=>{
+const line=document.getElementById('axis-'+v);
+line.setAttribute(v+'1',-b); line.setAttribute(v+'2',b);
+});
+path.setAttribute('d',points.map(([x,y],i)=>(i?'L':'M')+x+','+(-y)).join(' ')+' Z');
+button.disabled=false;
+}
+inputs.forEach(input=>input.addEventListener('input',update));
+update();
+button.addEventListener('click',()=>{
+const f=v=>String(Number(v.toFixed(8)));
+const rows=points.map(([x,y])=>[f(x/10),f(y/10),0].join(',')).join('\r\n');
+const url=URL.createObjectURL(new Blob([rows],{type:'text/csv'}));
+const a=document.createElement('a'); a.href=url; a.download='cycloidal-profile.csv';
+a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+})();
+</script>
+<h2>3D Assembly</h2><p style="color:#68736f">Model parameters: R = 27 mm &middot; E = 1 mm &middot; R<sub>r</sub> = 2.5 mm &middot; N = 20 &middot; Approx. reduction ratio = 1:20</p><div id="view" style="height:min(72vh,650px);min-height:400px;background:#f7f8f6;border:1px solid #d8dedb;border-radius:10px;overflow:hidden"></div><p id="status" role="status">Loading model…</p><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label for="explode">Assembled</label><input id="explode" type="range" min="0" max="100" value="0" style="width:min(320px,60vw)"><span>Exploded</span><button id="reset" type="button">Reset view</button></div><p id="local" hidden>For a local preview, select reducer.glb: <input id="file" type="file" accept=".glb"></p></main>
+<footer><a href="./robotics-manipulator.html">Robotics Manipulator →</a> · 1:20 Cycloidal Reducer</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const box=document.getElementById('view'), status=document.getElementById('status'), local=document.getElementById('local'), slider=document.getElementById('explode');
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#f7f8f6');
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); box.appendChild(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(35,1,0.01,10000), controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x88919a,2));
+const light=new THREE.DirectionalLight(0xffffff,2.5); light.position.set(3,5,4); scene.add(light);
+let parts=[], group=null, extent=1, levels=[], amount=0;
+function resize(){const w=box.clientWidth,h=box.clientHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(box); resize();
+function reset(){camera.position.set(-2.228366*extent,3.637176*extent,2.511043*extent); camera.near=extent/1000; camera.far=extent*100; camera.updateProjectionMatrix();  controls.target.set(0,0,0); controls.update();}
+function show(gltf){
+  if(group) scene.remove(group); group=new THREE.Group(); scene.add(group); parts=[]; gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse(o=>{
+    if(!o.isMesh) return;
+    const geo=o.geometry.clone(); geo.applyMatrix4(o.matrixWorld); geo.rotateX(-Math.PI/2);
+    geo.computeBoundingBox(); const c=geo.boundingBox.getCenter(new THREE.Vector3());
+    geo.translate(-c.x,-c.y,-c.z);
+    const mesh=new THREE.Mesh(geo,o.material); mesh.position.copy(c); group.add(mesh);
+  parts.push({mesh,origin:c.clone(),name:o.name});
+  });
+  if(!parts.length){status.textContent='No mesh parts found in this model.'; return;}
+  const bounds=new THREE.Box3().setFromObject(group), center=bounds.getCenter(new THREE.Vector3()), size=bounds.getSize(new THREE.Vector3());
+  extent=Math.max(size.x,size.y,size.z);
+  parts.forEach(p=>{p.origin.sub(center); p.mesh.position.copy(p.origin);});
+  const sorted=parts.map(p=>p.origin.y).sort((a,b)=>a-b); levels=[];
+  sorted.forEach(y=>{if(!levels.length||Math.abs(y-levels[levels.length-1])>extent*0.025) levels.push(y);});
+  parts.forEach(p=>{
+    let i=0;
+    for(let j=1;j<levels.length;j++)
+      if(Math.abs(levels[j]-p.origin.y)<Math.abs(levels[i]-p.origin.y)) i=j;
+    p.offset=(i-(levels.length-1)/2)*extent*1.8/Math.max(levels.length-1,1);
+  });
+ parts.forEach(p=>{if(p.name==='cycloid_(1)'||(p.name.startsWith('cycloid_bearing')&&p.name!=='cycloid_bearing')) p.offset=extent*0.2;});
+  group.rotation.z=Math.PI*0.4; slider.value=0; amount=0; reset(); status.textContent=parts.length+' model parts · Drag to rotate';
+}
+const loader=new GLTFLoader();
+loader.load('./reducer.glb',show,undefined,()=>{status.textContent='Model could not be loaded automatically.'; local.hidden=location.protocol!=='file:';});
+document.getElementById('file').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f)return; const u=URL.createObjectURL(f);
+  loader.load(u,g=>{show(g); URL.revokeObjectURL(u);},undefined,()=>{status.textContent='Could not load selected model.'; URL.revokeObjectURL(u);});
+});
+document.getElementById('reset').addEventListener('click',reset);
+function animate(){
+  requestAnimationFrame(animate);
+  amount+=(Number(slider.value)/100-amount)*0.1;
+  parts.forEach(p=>p.mesh.position.y=p.origin.y+p.offset*amount);
+  controls.update(); renderer.render(scene,camera);
+}
+animate();
+</script></body></html>

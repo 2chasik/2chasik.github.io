@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-page="assembly" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -435,7 +435,9 @@ body.showcase{background:#0c0d10;color:#fafafa;color-scheme:dark}
 }
 @media(prefers-reduced-motion:reduce){.home-figure img,.part-preview img{transition:none!important;transform:none!important}}
 @media print{#parts,.case-actions,#rail{display:none}.showcase #coffeebara{background:white;color:#16181b}}
-</style>
+html.embed #replace,html.embed #pick,html.embed #openGuide,html.embed .save-group{display:none!important}
+#parts{display:none!important}a[href="#parts"]{display:none!important}html.embed body{overflow:hidden}html.embed header,html.embed #coffeebara,html.embed .end-links,html.embed footer,html.embed #linkMode,html.embed #linkHint{display:none!important}html.embed #detail{padding:0!important}html.embed #rail{width:100%!important}html.embed #rail.linked:after{display:none!important}html.embed #pin{position:relative!important;top:0!important}html.embed #viewer{height:100vh!important;min-height:0!important}</style><script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed');</script>
+<link rel="stylesheet" href="../styles/portfolio.css">
 </head>
 <body id="pageTop" class="showcase">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -1150,7 +1152,7 @@ const rail=$('rail'),pin=$('pin'),linkMode=$('linkMode'),header=document.querySe
 const local=!['https:','http:'].includes(location.protocol);
 const saved=new Map(),pointers=new Map(),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let selection=0,serial=0,remote=null,engine=null,scene=null,frame=0,motion=0,spread=0,loadedCount=0;
-let linked=false,expanded=false,hadManualChange=false,preferScroll=!reduce.matches,stickyTop=0,linkTick=0,toastTimer=0;
+let linked=false,expanded=false,hadManualChange=false,preferScroll=!reduce.matches&&!new URLSearchParams(location.search).has('embed'),stickyTop=0,linkTick=0,toastTimer=0;
 const current=()=>buttons[selection].dataset.name;
 function updateSection(){
  const stages=$('process');

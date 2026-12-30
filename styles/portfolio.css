@@ -1,0 +1,378 @@
+/* Shared design for the local portfolio. The font is bundled with its OFL license. */
+@font-face {
+  font-family: "Asta Sans";
+  src: url("./AstaSans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+html[data-page] {
+  --paper:#ffffff;
+  --ink:#20272b;
+  --body:#3e474e;
+  --muted:#59696f;
+  --link:#1a6570;
+  --line:#dce5e5;
+  --tint:#f3f7f6;
+  --accent:var(--link);
+  --orange:var(--link);
+  --text-font:"Asta Sans","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:var(--text-font);
+  --name-size:42px;
+  --title-size:48px;
+  --section-size:28px;
+  --sub-size:21px;
+  --lead-size:17px;
+  --caption-size:14px;
+  --body-size:16px;
+  --nav-size:14px;
+  --gutter:40px;
+  --space:50px;
+  --pad:28px;
+  --measure:min(1060px, calc(100% - 2 * var(--gutter)));
+  --t-title:700 var(--title-size)/1.15 var(--text-font);
+  --t-section:600 var(--section-size)/1.3 var(--text-font);
+  --t-sub:600 var(--sub-size)/1.35 var(--text-font);
+  --t-lead:400 var(--lead-size)/1.7 var(--text-font);
+  --t-body:400 var(--body-size)/1.7 var(--text-font);
+  --t-small:500 var(--caption-size)/1.5 var(--text-font);
+  --t-link:600 var(--nav-size)/1.5 var(--text-font);
+  color-scheme:light;
+  -webkit-text-size-adjust:100%;
+}
+@media(max-width:1010px){html[data-page]{--gutter:30px}}
+@media(max-width:700px){
+  html[data-page]{
+    --gutter:20px;--space:38px;--pad:22px;--name-size:32px;--title-size:34px;
+    --section-size:24px;--sub-size:19px;--lead-size:16px;--caption-size:13px;
+  }
+}
+@media(max-width:365px){html[data-page]{--name-size:29px}}
+html[data-page] body {
+  margin:0; background:var(--paper); color:var(--body); font:var(--t-body);
+  letter-spacing:0; overflow-wrap:anywhere; word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+[data-page] :is(button,input,select,textarea){font-family:var(--text-font);accent-color:var(--link)}
+[data-page] :is(h1,h2,h3){color:var(--ink);text-wrap:balance}
+[data-page] h1{font:var(--t-title);letter-spacing:-.033em}
+[data-page] h2{font:var(--t-section);letter-spacing:-.024em}
+[data-page] h3{font:var(--t-sub);letter-spacing:-.015em}
+[data-page] a{color:var(--link);text-underline-offset:4px;text-decoration-thickness:1px}
+[data-page] :focus-visible{outline:2px solid var(--link);outline-offset:4px}
+[data-page] :is(time,table,output){font-variant-numeric:tabular-nums}
+
+/* The home page keeps its native layout, including grid breakpoints, card
+   geometry, keyboard focus, and click targets. Only type and colors change. */
+[data-page=home] :is(h1,h2,h3) { text-wrap:wrap; }
+[data-page=home] h1 {
+  font:700 var(--name-size)/1.15 var(--text-font);
+  letter-spacing:-.033em;
+}
+[data-page=home] .handle,
+[data-page=home] .project-date,
+[data-page=home] time,
+[data-page=home] .award-team,
+[data-page=home] #projects article p+p {
+  color:var(--muted);
+  font:var(--t-small);
+  letter-spacing:0;
+}
+[data-page=home] .contact,
+[data-page=home] .contact a:after,
+[data-page=home] h3 a:after {
+  font:var(--t-link);
+  letter-spacing:0;
+  color:var(--link);
+}
+[data-page=home] .bio,
+[data-page=home] #projects article p,
+[data-page=home] #awards li {
+  font:var(--t-body);
+  letter-spacing:0;
+  color:var(--body);
+}
+[data-page=home] #about p {
+  font:var(--t-lead);
+  letter-spacing:0;
+  color:var(--body);
+}
+[data-page=home] #awards li > span {
+  font:var(--t-small);
+  color:var(--muted);
+}
+[data-page=home] #awards li a {
+  font:600 var(--body-size)/1.7 var(--text-font);
+  color:var(--link);
+}
+[data-page=home] #projects h3 a { color:var(--ink); }
+[data-page=home] #projects .project-date:not(:has(time)) { color:var(--link); }
+[data-page=home] #projects article:hover,
+[data-page=home] #projects article:focus-within {
+  background-color:var(--tint);
+  border-color:var(--link);
+}
+[data-page=home] #projects article>div:first-child {
+  background-color:var(--tint)!important;
+  color:var(--link)!important;
+  border-color:var(--line)!important;
+}
+[data-page=home] #projects article:first-of-type>div:first-child {
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--line) 1px,transparent 1px)!important;
+}
+[data-page=home] #projects article>div:first-child>span {
+  font-family:var(--text-font)!important;
+}
+[data-page=home] #projects article>div:first-child>span[aria-hidden] {
+  font:var(--t-link)!important;
+}
+[data-page=home] #projects article>img[style*="border"],
+[data-page=home] #projects article>video {
+  border-color:var(--line)!important;
+  background-color:var(--tint)!important;
+}
+
+/* Common project pages. Their document order, videos and interactive sections are unchanged. */
+:is([data-page=robot],[data-page=pmsm],[data-page=reducer],[data-page=engineering],[data-page=vision]) body>:is(nav,main,footer),
+[data-page] body>header .hero-inner{
+ width:var(--measure);max-width:none;padding:0;margin-inline:auto
+}
+[data-page] body>nav{display:flex;align-items:center;justify-content:space-between;gap:18px;
+ color:var(--muted);font:var(--t-small);padding-block:24px 18px!important;border-bottom:1px solid var(--line)}
+[data-page] body>nav a,[data-page] .repo{color:var(--link);font:var(--t-link);text-decoration:none;border:0;white-space:normal}
+[data-page] body>nav a:hover,[data-page] .repo:hover{color:var(--link);text-decoration:underline}
+[data-page] body>nav span{flex:none}
+[data-page] body>header:is(.hero,:has(.hero-inner)){background:var(--paper);color:var(--body)}
+[data-page] body>header .hero-inner,[data-page=vision] main>header#home{
+ margin-inline:auto;background:white;color:var(--body);padding-block:var(--space);gap:clamp(32px,5vw,72px);
+ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center
+}
+[data-page] .hero-inner>div,[data-page=vision] .hero-copy{min-width:0}
+[data-page] .eyebrow,[data-page] header .eyebrow,[data-page] .diagram .label{
+ font:var(--t-small);color:var(--link);letter-spacing:0;text-transform:none;margin:0 0 10px
+}
+[data-page] .hero-inner h1,[data-page=vision] #home h1{
+ margin:0 0 17px;max-width:none;font:var(--t-title);letter-spacing:-.033em;color:var(--ink)
+}
+[data-page] .hero-inner h1 span{color:inherit!important}
+[data-page] .hero-inner .lead,[data-page] .hero-inner>div>p,[data-page=vision] #home .lead{
+ font:var(--t-lead);color:var(--body);letter-spacing:0;max-width:740px;margin:0;text-wrap:pretty
+}
+[data-page] .hero-inner .repo{display:inline-block;margin-top:17px}
+[data-page] .hero-inner .diagram{border:none;border-radius:4px;margin:0;background:var(--tint);padding:23px 24px;color:var(--body)}
+[data-page] .diagram .label{font:var(--t-link);margin:0 0 12px}
+[data-page] .diagram .block{border:1px solid var(--line);border-radius:4px;background:white;margin:0;padding:12px 16px;color:var(--ink)}
+[data-page] .diagram .block strong{font:600 16px/1.5 var(--text-font)}
+[data-page] .diagram .block small{font:var(--t-small);display:block;margin-top:3px;color:var(--muted)}
+[data-page] .diagram a.block{padding-right:42px}
+[data-page] .diagram a.block:hover,[data-page] .diagram a.block:focus-visible{background:white;border-color:var(--link);color:var(--link)}
+[data-page] .diagram a.block:after,[data-page] .diagram .connector{color:var(--link)}
+[data-page] .diagram .connector{font:500 16px/1.25 var(--text-font);padding:2px 0 2px 18px}
+:is([data-page=robot],[data-page=reducer],[data-page=engineering]) body>main{padding-block:var(--pad) var(--space);border-top:1px solid var(--line)}
+:is([data-page=robot],[data-page=reducer]) main section{margin:0}
+:is([data-page=robot],[data-page=reducer],[data-page=engineering],[data-page=vision]) main h2{font:var(--t-section);letter-spacing:-.024em;margin:0 0 16px}
+:is([data-page=robot],[data-page=reducer],[data-page=engineering],[data-page=vision]) :is(.note,.caption,.skills,figcaption,footer){font:var(--t-small);color:var(--muted)}
+:is([data-page=robot],[data-page=pmsm],[data-page=reducer],[data-page=engineering],[data-page=vision]) body>footer{
+ border-top:1px solid var(--line);font:var(--t-small);color:var(--muted);padding:22px 0 38px
+}
+[data-page] body>footer a{font:var(--t-link);color:var(--link)}
+[data-page=robot] main p{margin:9px 0}
+@media(max-width:760px){
+ [data-page] body>header .hero-inner,[data-page=vision] main>header#home{grid-template-columns:1fr;gap:26px}
+ [data-page] .hero-inner .diagram{padding:18px}
+ [data-page] body>nav{padding-block:17px 14px!important;gap:10px;flex-wrap:wrap}
+}
+
+/* Original Marigold diagrams, inline playback, and numerical comparison. */
+[data-page=vision] main>header#home{width:100%;padding-inline:0;max-width:none}
+[data-page=vision] .hero-media video,[data-page=vision] .card video{background:var(--tint);border-radius:4px}
+[data-page=vision] .hero-media figcaption{letter-spacing:0;line-height:1.5;padding-top:10px}
+[data-page=vision] main section{border-top:1px solid var(--line);padding:var(--pad) 0 var(--space)}
+[data-page=vision] main section>p{max-width:740px;text-wrap:pretty}
+[data-page=vision] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:24px 0}
+[data-page=vision] .card{min-width:0;padding:0;border:0;background:none;border-radius:0}
+[data-page=vision] .card .diagram{background:var(--tint);border-radius:4px;display:block;object-fit:contain}
+[data-page=vision] .caption{margin-top:11px}
+[data-page=vision] .best td{color:var(--link);background:var(--tint);font-weight:600}
+[data-page=vision] .table-wrap{max-width:740px;margin-top:18px}
+[data-page=vision] :is(th,td){padding:13px 10px;border-color:var(--line)}
+[data-page=vision] th{font:var(--t-small);color:var(--muted)}
+[data-page=vision] :is(th,td):not(:first-child){text-align:right}
+@media(max-width:700px){
+ [data-page=vision] .grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ [data-page=vision] :is(th,td){padding:11px 5px;font-size:14px;white-space:normal}
+ [data-page=vision] :is(th,td):not(:first-child){white-space:nowrap}
+}
+
+/* Mechanical design, reference tables and interactive calculators */
+[data-page=engineering] .grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:42px;align-items:start}
+[data-page=engineering] .grid>*{min-width:0}
+[data-page=engineering] :is(p,h3,summary){max-width:740px}
+[data-page=engineering] .concept{background:var(--tint);border-radius:4px;padding:26px;justify-content:flex-start}
+[data-page=engineering] .concept>span{font:var(--t-small);color:var(--link);text-transform:none;letter-spacing:0;margin-bottom:9px}
+[data-page=engineering] .concept b[style]{background:var(--ink)!important;color:white!important;font-weight:600;border-radius:4px!important}
+[data-page=engineering] .concept h2:not(:first-of-type){margin-top:22px}
+[data-page=engineering] .concept p{margin:7px 0 12px}
+[data-page=engineering] .calc,[data-page=engineering] .joint-explorer,[data-page=engineering] .calculation-details,
+[data-page=engineering] #wrist-calculator{border:0;border-top:1px solid var(--line);border-radius:0;background:white;padding:var(--pad) 0 0;margin:var(--space) 0 0!important}
+[data-page=engineering] :is(th,td){border-bottom-color:var(--line);padding:12px;vertical-align:top}
+[data-page=engineering] th{font:var(--t-small);font-weight:600;color:var(--body)}
+[data-page=engineering] tr:nth-child(odd){background-color:var(--tint)}
+[data-page=engineering] .wc-scroll th{width:auto}
+[data-page=engineering] .wc-scroll :is(th,td){vertical-align:middle}
+[data-page=engineering] #wrist-calculator label{font:var(--t-small);margin:7px 12px 7px 0;color:var(--body)}
+[data-page=engineering] #wrist-calculator input{font:var(--t-body);background:white;color:var(--ink)}
+[data-page=engineering] #wrist-calculator input:focus{outline-color:var(--link)}
+[data-page=engineering] :is(#wrist-calculator button,#wc-status){font:var(--t-link)}
+[data-page=engineering] #wrist-calculator button,[data-page=reducer] :is(#reset,#calc-csv){
+ font:var(--t-link);background-color:var(--link);color:white;border-radius:4px;padding:10px 16px;border:0;cursor:pointer
+}
+[data-page=engineering] #wrist-calculator h3{margin:26px 0 8px}
+[data-page=engineering] #wrist-calculator .wc-scroll{overflow:auto;max-width:100%}
+[data-page=engineering] .joint-map label{color:var(--link);border-color:var(--link)}
+[data-page=engineering] :is(#axis-j2:checked~.joint-layout label[for=axis-j2],#axis-j3:checked~.joint-layout label[for=axis-j3],#axis-j4:checked~.joint-layout label[for=axis-j4]){
+ background:var(--link);color:white;box-shadow:0 0 0 4px #1a657022
+}
+[data-page=engineering] .joint-caveat{background:var(--tint);border-left:3px solid var(--link)}
+[data-page=engineering] .joint-data h3,[data-page=engineering] .calculation-details summary{font:var(--t-sub);letter-spacing:-.015em}
+[data-page=reducer] .calculator .calc-grid{margin-top:22px}
+[data-page=reducer] .calc-inputs{gap:15px}
+[data-page=reducer] .calc-inputs label{font:var(--t-small);color:var(--muted);align-content:end}
+[data-page=reducer] .calc-inputs input{font:var(--t-body);margin-top:6px;padding:8px 10px;border:1px solid var(--line);color:var(--ink);border-radius:4px}
+[data-page=reducer] .calc-k,[data-page=reducer] .calc-plot{background:var(--tint);border-radius:4px}
+[data-page=reducer] .calc-k output{color:var(--link);font-weight:600}
+[data-page=reducer] #calc-path{stroke:var(--link)}
+[data-page=reducer] .calc-plot small,[data-page=reducer] .calc-formula,[data-page=reducer] #status,
+[data-page=reducer] #view+p+div,[data-page=reducer] #local{font:var(--t-small);color:var(--muted)}
+[data-page=reducer] .calc-formula{margin-top:19px;padding:0 0 6px}
+[data-page=reducer] .calc-formula p{color:var(--muted)}
+[data-page=reducer] main>h2{padding-top:var(--pad);margin-top:var(--space);border-top:1px solid var(--line)}
+[data-page=reducer] main>h2+p{color:var(--body)!important}
+[data-page=reducer] #view{border-radius:4px!important;border:1px solid var(--line)!important;overflow:hidden;background:var(--tint)!important}
+[data-page=reducer] #view canvas{display:block}
+[data-page=reducer] #explode{min-width:92px;max-width:100%;flex:1 1 115px}
+[data-page=reducer] #status{margin:12px 0 16px}
+[data-page=reducer] #calc-csv:disabled{cursor:not-allowed}
+@media(max-width:760px){
+ [data-page=engineering] .grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ [data-page=engineering] :is(th,td){font-size:14px;padding:10px 7px}
+ [data-page=engineering] .concept{padding:18px}
+ [data-page=engineering] .calc{overflow-x:auto}
+ [data-page=reducer] .calc-inputs{gap:10px}
+}
+
+/* CoffeeBara main. The animated layer, poster and final still keep the same bounds. */
+:is([data-page=coffee],[data-page=assembly]) body>header{
+ background:var(--paper);border-color:var(--line);color:var(--ink)
+}
+:is([data-page=coffee],[data-page=assembly]) .head{width:var(--measure)}
+:is([data-page=coffee],[data-page=assembly]) .head>a{font:var(--t-link)!important;color:var(--link)}
+:is([data-page=coffee],[data-page=assembly]) .head nav{font:var(--t-link);color:var(--muted);gap:clamp(14px,3vw,32px)}
+:is([data-page=coffee],[data-page=assembly]) .head nav a{color:var(--muted)}
+:is([data-page=coffee],[data-page=assembly]) .head nav a:is(:hover,[aria-current]){color:var(--link)}
+:is([data-page=coffee],[data-page=assembly]) .head nav a[aria-current]:after{background:var(--link);height:2px}
+[data-page=coffee] :is(#project,#welcome,.detail-embed .wrap,footer.wrap){width:var(--measure)}
+[data-page=coffee] #workspace:has(#welcome:not([hidden])){background:var(--paper);color:var(--ink)}
+[data-page=coffee] #welcome{
+ padding-block:var(--space);min-height:0;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+ gap:clamp(32px,5vw,72px);text-align:left;justify-items:stretch
+}
+[data-page=coffee] #welcome h1{font:var(--t-title);letter-spacing:-.033em;margin:0}
+[data-page=coffee] .poster{width:100%}
+[data-page=coffee] .poster>a,[data-page=coffee] .poster video,[data-page=coffee] #posterMissing{
+ background:var(--tint);border-radius:4px;color:var(--muted)
+}
+[data-page=coffee] .poster figcaption{font:var(--t-link);margin:10px 0 0;letter-spacing:0}
+[data-page=coffee] .poster figcaption span{font:var(--t-small);color:var(--muted)}
+[data-page=coffee] #project{padding:var(--pad) 0 0;border-top:1px solid var(--line)}
+[data-page=coffee] #project h2,[data-page=coffee] .detail-embed h2{font:var(--t-section);letter-spacing:-.024em;margin-bottom:16px}
+[data-page=coffee] #project .stages{margin-top:0;border-color:var(--line)}
+[data-page=coffee] #project article{padding:var(--pad) 0;gap:9px 20px;border-color:var(--line)}
+[data-page=coffee] #project article h3{font:var(--t-sub);color:var(--ink);letter-spacing:-.015em}
+[data-page=coffee] #project article h3 a{color:inherit}
+[data-page=coffee] #project article h3 a:hover{color:var(--link)}
+[data-page=coffee] #project .year{font:var(--t-small);color:var(--muted)}
+[data-page=coffee] #project .year:before{width:6px;height:6px}
+[data-page=coffee] #project .fact{font:var(--t-body);color:var(--body)}
+[data-page=coffee] #project .fact strong{font-weight:500}
+[data-page=coffee] #project .fact .ico{color:var(--link)}
+[data-page=coffee] .source,[data-page=coffee] footer.wrap{color:var(--link);font:var(--t-link);letter-spacing:0}
+[data-page=coffee] .detail-embed{padding:var(--space) 0}
+[data-page=coffee] .detail-embed h2{padding:0;border:none}
+[data-page=coffee] .detail-embed iframe{border:1px solid var(--line);border-radius:4px;background:var(--tint)}
+[data-page=coffee] footer.wrap{border-color:var(--line)}
+[data-page=coffee] #workspace :focus-visible{outline-color:var(--link)}
+[data-page=coffee] #desk{--orange:#80d2cd}
+[data-page=coffee] #desk .bright{background:var(--tint);color:var(--ink)}
+@media(max-width:800px){
+ [data-page=coffee] #welcome{grid-template-columns:minmax(0,1fr);gap:24px}
+ [data-page=coffee] #welcome br{display:none}
+ [data-page=coffee] #project article{grid-template-columns:110px minmax(0,1fr)}
+ [data-page=coffee] #project article>.source,[data-page=coffee] #project article>.noco-links{grid-column:2;grid-row:auto;justify-self:start}
+}
+@media(max-width:625px){
+ [data-page=coffee] #project article{display:flex;align-items:flex-start;flex-direction:column;gap:10px}
+ [data-page=coffee] #project .noco-links{flex-wrap:wrap}
+ [data-page=coffee] .head nav{gap:12px}
+}
+@media(max-width:395px){
+ [data-page=coffee]{--bar:84px}
+ [data-page=coffee] .head{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-top:11px;gap:4px}
+ [data-page=coffee] .head nav{height:auto;flex:1;width:100%;gap:21px}
+}
+
+/* Keep pinning, the viewer height, the stage and canvas input behaviour intact. */
+[data-page=assembly] body.showcase{color-scheme:light;background:var(--paper);color:var(--body)}
+[data-page=assembly] #casePage{--bright:var(--link);background:var(--paper)}
+[data-page=assembly] #coffeebara{background:var(--paper);padding:var(--space) 0}
+[data-page=assembly] .case-width{width:var(--measure)}
+[data-page=assembly] .case-kicker,[data-page=assembly] .case-kicker strong{font:var(--t-small);color:var(--link);letter-spacing:0}
+[data-page=assembly] #caseTitle,[data-page=assembly] #caseTitle span{font:var(--t-title);color:var(--ink);letter-spacing:-.033em}
+[data-page=assembly] #caseTitle{margin:12px 0 24px}
+[data-page=assembly] .machine{border-radius:4px;background:var(--tint)}
+[data-page=assembly] :is(#machineMissing,#batchNotice,.end-links a){font:var(--t-link);color:var(--link)}
+[data-page=assembly] .showcase #modelNav summary:hover,[data-page=assembly] .showcase #modelNav[open] summary,
+[data-page=assembly] .showcase .nav-panel a:is(:hover,[aria-current=true]){color:var(--link);background:var(--tint)}
+[data-page=assembly] .showcase .nav-panel{background:var(--paper);border-color:var(--line);color:var(--ink)}
+[data-page=assembly] .showcase #detail,[data-page=assembly] .showcase #viewer{
+ --edge:var(--line);background:var(--paper);color:var(--body);color-scheme:light
+}
+[data-page=assembly] .showcase #viewer{--pad:clamp(12px,2.6vw,28px)}
+[data-page=assembly] .showcase .chooser{border-color:var(--line);gap:clamp(8px,2.8vw,36px)}
+[data-page=assembly] .showcase .chooser button{font:var(--t-link);color:var(--muted)}
+[data-page=assembly] .showcase .chooser button:is(:hover,[aria-pressed=true]){color:var(--link)}
+[data-page=assembly] .showcase .scene-box{background:var(--tint);color:var(--ink)}
+[data-page=assembly] .showcase .scene-box:before{background-image:none}
+[data-page=assembly] .showcase .scene-box:after{background:radial-gradient(ellipse,#20272b1c,transparent 72%)}
+[data-page=assembly] #partTitle{font:var(--t-sub);letter-spacing:-.015em;color:var(--ink)}
+[data-page=assembly] .file-details{border-color:var(--line)}
+[data-page=assembly] :is(#filename,.fileinfo,#meta,#savedTag,.readout,#hint,#handNote,#batchTotal){
+ font:var(--t-small);color:var(--muted);letter-spacing:0
+}
+[data-page=assembly] .showcase :is(.btn,.ic,.again,#restoreView,#badge,#linkMode,.rangeWrap){
+ font:var(--t-link);color:var(--link);letter-spacing:0;border-color:var(--line)
+}
+[data-page=assembly] .showcase :is(.ic,.again){background:white}
+[data-page=assembly] .showcase :is(.ic,.again):hover{border-color:var(--link);background:white}
+[data-page=assembly] .showcase .text-icon,[data-page=assembly] .showcase .case-actions .btn,
+[data-page=assembly] .showcase #viewer .btn{border-radius:4px}
+[data-page=assembly] .showcase :is(#batch,.bright,#confirmHand,.ic[aria-pressed=true]){background:var(--link);color:white}
+[data-page=assembly] #batch #batchTotal{color:white}
+[data-page=assembly] .showcase .tools{background:var(--paper);color:var(--body);border-color:var(--line)}
+[data-page=assembly] #linkMode[aria-pressed=true] i{background:var(--link)}
+[data-page=assembly] #viewer .stateIcon,[data-page=assembly] #percent{color:var(--link)}
+[data-page=assembly] #stateTitle{color:var(--ink);font:var(--t-sub)}
+[data-page=assembly] #viewer :focus-visible{outline-color:var(--link)}
+[data-page=assembly] #amount::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--link) var(--pct),var(--line) var(--pct))}
+[data-page=assembly] #amount::-webkit-slider-thumb{background:var(--link)}
+[data-page=assembly] #amount::-moz-range-track{background:linear-gradient(to right,var(--link) var(--pct),var(--line) var(--pct))}
+[data-page=assembly] #amount::-moz-range-thumb{background:var(--link)}
+[data-page=assembly] .showcase .end-links{color:var(--muted);background:white;border-color:var(--line)}
+@media(max-width:700px){
+ [data-page=assembly] .showcase .chooser{gap:5px}
+ [data-page=assembly] .showcase #viewer{--pad:10px}
+ [data-page=assembly] .showcase .chooser button{font-size:14px;letter-spacing:-.01em}
+ [data-page=assembly] .showcase .fileinfo{gap:7px}
+ [data-page=assembly] #filename,[data-page=assembly] #meta,[data-page=assembly] .readout{font-size:13px}
+}

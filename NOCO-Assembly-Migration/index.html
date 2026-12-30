@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-page="coffee" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -45,8 +45,8 @@ nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:
 #workspace{background:#101216;color:#f7f8f9;color-scheme:dark;position:relative;overflow-anchor:none}
 #workspace :focus-visible,dialog :focus-visible{outline-color:#ff976c;outline-offset:-2px}
 #welcome{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);align-items:center;gap:4%;min-height:clamp(510px,70svh,804px);padding-block:clamp(58px,6vw,106px)}
-#workspace:has(#welcome:not([hidden])){background:radial-gradient(ellipse at 74% 40%,#282c34,transparent 64%),#101216}
-.kicker{color:#fff;font:600 .9rem var(--mono);letter-spacing:.06em;gap:13px}
+#workspace:has(#welcome:not([hidden])){background:#f3f2ef;color:#111419;color-scheme:light}
+.kicker{color:#111419;font:600 .9rem var(--mono);letter-spacing:.06em;gap:13px}
 .kicker:before{content:"";width:29px;height:3px;background:var(--orange)}
 .kicker i{height:12px;width:1px;background:#6f747b}
 h1{font-size:clamp(3.75rem,6.7vw,5.9rem);font-weight:700;letter-spacing:-.079em;line-height:1.02;margin:23px 0 35px -.045em}
@@ -64,7 +64,7 @@ button.outline{border-color:#555962}
 .poster figcaption{justify-content:space-between;font-size:.92rem;font-weight:600;margin:15px 2px 0;gap:12px}
 .poster figcaption a{gap:7px}
 .poster figcaption .ico,.source .i-open{width:15px;height:15px}
-.poster figcaption span{font:.92rem var(--mono);color:#fff}
+.poster figcaption span{font:.92rem var(--mono);color:#111419}
 #rail{position:relative;width:min(100%,1920px);margin-inline:auto;overflow-anchor:none}
 #rail.linked:after{content:"";height:var(--length,150svh);display:block}
 #rail.linked #desk{position:sticky;top:var(--bar)}
@@ -267,7 +267,8 @@ footer{justify-content:flex-end;padding-block:18px;border-top:1px solid #eee;fon
  .preview .transport button,.preview .transport select,.preview .topbar button,.preview .camera button{min-height:29px}
  .previewNote{padding-top:0;font-size:.73rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}:root{--orange:#1a6570;--ink:#20272b}#workspace:has(#welcome:not([hidden])){background:#fff;color:#20272b}#welcome h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.03em}.poster video{display:block;width:100%;height:auto;aspect-ratio:1520/770;object-fit:contain;border-radius:14px;background:#252930}.detail-embed{background:#fff;color:#20272b;padding:64px 0}.detail-embed h2{font:400 2rem/1.2 Georgia,"Times New Roman",serif;border-top:1px solid #e1e6e6;padding-top:32px;margin-bottom:28px}.detail-embed iframe{display:block;width:100%;height:700px;border:0;border-radius:10px;background:#111114}@media(max-width:700px){.detail-embed iframe{height:600px}}#modelNav{display:none}</style>
+<link rel="stylesheet" href="../styles/portfolio.css">
 </head>
 <body id="pageTop">
 <a class="skip" href="#workspace">작업 영역 바로가기</a>
@@ -296,7 +297,7 @@ footer{justify-content:flex-end;padding-block:18px;border-top:1px solid #eee;fon
  <nav aria-label="메뉴">
   <a href="#workspace" id="motionNav" aria-current="location">HOME</a>
   <a href="#project" id="projectNav">프로젝트</a>
-  <div class="jump"><a href="./coffeebara-assembly.html#detail">3D 상세</a>
+  <div class="jump"><a href="#detail">3D 상세</a>
    <details id="modelNav">
     <summary title="파트 바로가기" aria-label="파트 바로가기"><svg class="ico i-down" aria-hidden="true"><use href="#icon-down"></use></svg></summary>
     <div class="nav-panel">
@@ -313,12 +314,12 @@ footer{justify-content:flex-end;padding-block:18px;border-top:1px solid #eee;fon
  <div id="welcome" class="wrap">
   <div class="welcome-text">
 
-   <h1>CoffeeBara<br> NOCO<span>.</span></h1>
+   <h1>CoffeeBara<br> NOCO</h1>
   </div>
   <figure class="poster">
-   <a href="./coffeebara-assembly.html" aria-label="CoffeeBara NOCO 상세 페이지"><img id="posterImage" src="./NOCO-user-original.png" alt="CoffeeBara NOCO 원본 이미지" width="1520" height="770"></a>
+   <a href="#detail" aria-label="3D 상세로 이동" style="position:relative;display:block"><video id="posterImage" src="./assembly-loop.webm" poster="./NOCO-user-original.png" autoplay muted playsinline aria-label="CoffeeBara NOCO 전체 조립 영상"></video><img id="heroClosing" src="./NOCO-user-original.png" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none"></a><script>(()=>{const v=document.getElementById('posterImage'),i=document.getElementById('heroClosing');let closing=false;v.addEventListener('timeupdate',()=>{if(closing||!Number.isFinite(v.duration)||v.currentTime<v.duration-2)return;closing=true;v.pause();i.style.transition='opacity 1s ease';i.style.opacity='1';setTimeout(()=>{i.style.transition='none';i.style.opacity='0';v.currentTime=0;closing=false;v.play().catch(()=>{});},4600);});})();</script>
    <div id="posterMissing" hidden>NOCO-user-original.png · 이미지 없음</div>
-   <figcaption><a href="./coffeebara-assembly.html">CoffeeBara NOCO <svg class="ico i-open" aria-hidden="true"><use href="#icon-open"></use></svg></a><span>CES 2026</span></figcaption>
+   <figcaption style="position: relative; top: 10px; justify-content: flex-end; text-align: right"><span>CES 2026</span></figcaption>
   </figure>
  </div>
  <input type="file" id="modelFile" accept=".glb,model/gltf-binary" hidden>
@@ -326,7 +327,7 @@ footer{justify-content:flex-end;padding-block:18px;border-top:1px solid #eee;fon
  <div id="rail" hidden>
   <div id="desk" class="editing">
    <div class="topbar">
-    <div class="titleline"><a href="./coffeebara-assembly.html">CoffeeBara NOCO</a><span class="draftTag">CAD 초안</span></div>
+    <div class="titleline"><a href="#detail">CoffeeBara NOCO</a><span class="draftTag">CAD 초안</span></div>
     <div class="tabs" role="group" aria-label="작업 모드">
      <button id="editTab" aria-pressed="true">그룹 편집</button>
      <button id="previewTab" aria-pressed="false" disabled>미리보기</button>
@@ -415,21 +416,21 @@ footer{justify-content:flex-end;padding-block:18px;border-top:1px solid #eee;fon
  <div class="stages">
   <article>
    <div class="year">2024</div>
-   <h3><a href="./coffeebara-assembly.html#coffeebara">CoffeeBara</a></h3>
+   <h3><a href="#detail">CoffeeBara</a></h3>
    <div class="fact"><svg class="ico i-award" aria-hidden="true"><use href="#icon-award"></use></svg><strong>2024 임베디드 소프트웨어 경진대회 대상 (팀 수상)</strong></div>
    <div class="fact"><svg class="ico i-award" aria-hidden="true"><use href="#icon-award"></use></svg><strong>2024 제16회 건국대학교 창의설계경진대회 대상 (총장상)</strong></div>
    <a class="source" href="https://github.com/2024-ESW-Coffeebara" target="_blank" rel="noopener"><svg class="ico i-git" aria-hidden="true"><use href="#icon-git"></use></svg>팀 GitHub <svg class="ico i-open" aria-hidden="true"><use href="#icon-open"></use></svg></a>
   </article>
   <article>
    <div class="year">CES 2026</div>
-   <h3><a href="./coffeebara-assembly.html#coffeebara">CoffeeBara NOCO</a></h3>
+   <h3><a href="#detail">CoffeeBara NOCO</a></h3>
    <div class="fact">3D 모델링 / 기구 제작 / 제어 펌웨어 / YOLO11 기반 컵 인식</div>
-   <div class="noco-links"><a class="source" href="https://github.com/2chasik/coffeebara_noco" target="_blank" rel="noopener"><svg class="ico i-git" aria-hidden="true"><use href="#icon-git"></use></svg>NOCO GitHub <svg class="ico i-open" aria-hidden="true"><use href="#icon-open"></use></svg></a><a class="source" href="./coffeebara-assembly.html#detail"><svg class="ico i-box" aria-hidden="true"><use href="#icon-box"></use></svg>3D 상세 보기</a></div>
+   <div class="noco-links"><a class="source" href="https://github.com/2chasik/coffeebara_noco" target="_blank" rel="noopener"><svg class="ico i-git" aria-hidden="true"><use href="#icon-git"></use></svg>NOCO GitHub <svg class="ico i-open" aria-hidden="true"><use href="#icon-open"></use></svg></a></div>
   </article>
  </div>
 
 </section>
-</main>
+<section id="detail" class="detail-embed"><div class="wrap"><h2>3D 상세</h2><iframe src="./coffeebara-assembly.html?embed=1" title="CoffeeBara NOCO 3D 상세" loading="lazy" allow="fullscreen"></iframe></div></section></main>
 <footer class="wrap"><a href="#pageTop">맨 위로</a></footer>
 <dialog id="help" aria-labelledby="helpTitle">
  <form method="dialog"><h2 id="helpTitle">조립 검토</h2><button autofocus>닫기</button></form>
@@ -1502,9 +1503,9 @@ function setPhoto(){
 on($('closingImage'),'load',setPhoto);on($('closingImage'),'error',setPhoto);
 if($('closingImage').complete)setPhoto();
 function navState(){
- const proj=$('project').getBoundingClientRect().top<innerHeight*.38||scrollY>0&&Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-2;
- for(const a of [$('motionNav'),$('projectNav')])if(a.id===(proj?'projectNav':'motionNav'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
- syncScroll();
+ const detailNav=document.querySelector('header nav a[href="#detail"]'),detail=$('detail').getBoundingClientRect().top<innerHeight*.38,proj=$('project').getBoundingClientRect().top<innerHeight*.38;
+ for(const a of [$('motionNav'),$('projectNav'),detailNav]){if(a===(detail?detailNav:proj?$('projectNav'):$('motionNav')))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+  syncScroll();
 }
 on(window,'scroll',navState,{passive:true});on(window,'resize',()=>{navState();if(asset)updatePosition(position)});
 new ResizeObserver(redraw).observe(canvas);navState();
